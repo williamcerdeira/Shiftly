@@ -1,0 +1,1564 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Shiftly</title>
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --pink: #ff3b9d;
+    --pink-light: #ff72bd;
+    --pink-dark: #d91b7c;
+    --pink-glow: rgba(255, 59, 157, 0.35);
+
+    --background: #0d0d10;
+    --card: #18181d;
+    --card-light: #202027;
+    --input: #101014;
+
+    --text: #ffffff;
+    --muted: #96969f;
+    --border: #2c2c34;
+
+    --warning: #ffb84d;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-family: "Baloo 2", Arial, sans-serif;
+
+    background:
+        radial-gradient(
+            circle at 50% 0%,
+            rgba(255, 59, 157, 0.14),
+            transparent 35%
+        ),
+        var(--background);
+
+    color: var(--text);
+
+    padding: 25px;
+
+    overflow-x: hidden;
+}
+
+
+/* Hintergrund */
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+
+    width: 300px;
+    height: 300px;
+
+    border-radius: 50%;
+
+    background: var(--pink);
+
+    filter: blur(130px);
+
+    opacity: 0.08;
+
+    pointer-events: none;
+
+    animation: float 8s ease-in-out infinite;
+}
+
+body::before {
+    top: -150px;
+    left: -100px;
+}
+
+body::after {
+    bottom: -150px;
+    right: -100px;
+
+    animation-delay: -4s;
+}
+
+@keyframes float {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(25px);
+    }
+
+}
+
+
+/* APP */
+
+.app {
+
+    width: 460px;
+    max-width: 100%;
+
+    background: rgba(24, 24, 29, 0.94);
+
+    border: 1px solid rgba(255,255,255,0.05);
+
+    border-radius: 30px;
+
+    padding: 30px;
+
+    box-shadow:
+        0 30px 80px rgba(0,0,0,0.55),
+        0 0 50px rgba(255,59,157,0.06);
+
+    backdrop-filter: blur(20px);
+
+    animation: appAppear 0.7s ease;
+
+}
+
+@keyframes appAppear {
+
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+}
+
+
+/* HEADER */
+
+.header {
+
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    margin-bottom: 5px;
+
+}
+
+.logo {
+
+    width: 58px;
+    height: 58px;
+
+    border-radius: 17px;
+
+    background: linear-gradient(
+        135deg,
+        var(--pink-light),
+        var(--pink-dark)
+    );
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 31px;
+
+    box-shadow:
+        0 8px 25px var(--pink-glow);
+
+    animation: logoFloat 4s ease-in-out infinite;
+
+}
+
+@keyframes logoFloat {
+
+    0%, 100% {
+        transform: rotate(0deg) translateY(0);
+    }
+
+    50% {
+        transform: rotate(2deg) translateY(-3px);
+    }
+
+}
+
+h1 {
+
+    margin: 0;
+
+    font-size: 36px;
+
+    line-height: 1;
+
+    font-weight: 800;
+
+    letter-spacing: -1px;
+
+}
+
+.subtitle {
+
+    color: var(--muted);
+
+    margin: 8px 0 27px;
+
+    font-size: 16px;
+
+}
+
+.subtitle strong {
+
+    color: var(--pink-light);
+
+}
+
+
+/* AKTUELLE UHRZEIT */
+
+.current-time {
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background: rgba(255,59,157,0.07);
+
+    border: 1px solid rgba(255,59,157,0.13);
+
+    border-radius: 15px;
+
+    padding: 11px 15px;
+
+    margin-bottom: 22px;
+
+}
+
+.current-time span:first-child {
+
+    color: var(--muted);
+
+    font-size: 14px;
+
+}
+
+#clock {
+
+    color: var(--pink-light);
+
+    font-weight: 700;
+
+    font-size: 18px;
+
+}
+
+
+/* INPUTS */
+
+.input-group {
+
+    margin-bottom: 16px;
+
+}
+
+label {
+
+    display: block;
+
+    margin-bottom: 7px;
+
+    color: #bcbcc4;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+}
+
+input {
+
+    width: 100%;
+
+    padding: 14px 15px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 13px;
+
+    background: var(--input);
+
+    color: white;
+
+    font-family: inherit;
+
+    font-size: 18px;
+
+    outline: none;
+
+    transition:
+        border 0.2s,
+        box-shadow 0.2s,
+        transform 0.2s;
+
+}
+
+input:focus {
+
+    border-color: var(--pink);
+
+    box-shadow:
+        0 0 0 3px rgba(255,59,157,0.10);
+
+    transform: translateY(-1px);
+
+}
+
+
+/* PLUS / MINUS */
+
+.adjustment {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 12px;
+
+}
+
+.adjust-box {
+
+    background: var(--input);
+
+    border: 1px solid var(--border);
+
+    border-radius: 13px;
+
+    padding: 12px;
+
+    transition: 0.2s;
+
+}
+
+.adjust-box:focus-within {
+
+    border-color: var(--pink);
+
+    box-shadow:
+        0 0 0 3px rgba(255,59,157,0.08);
+
+}
+
+.adjust-box label {
+
+    margin-bottom: 4px;
+
+}
+
+.adjust-box input {
+
+    border: none;
+
+    background: transparent;
+
+    padding: 5px 0;
+
+    box-shadow: none;
+
+}
+
+.adjust-box input:focus {
+
+    transform: none;
+
+    box-shadow: none;
+
+}
+
+
+/* BUTTONS */
+
+button {
+
+    width: 100%;
+
+    padding: 15px;
+
+    border: none;
+
+    border-radius: 14px;
+
+    background: linear-gradient(
+        135deg,
+        var(--pink-light),
+        var(--pink)
+    );
+
+    color: white;
+
+    font-family: inherit;
+
+    font-size: 18px;
+
+    font-weight: 800;
+
+    cursor: pointer;
+
+    margin-top: 10px;
+
+    box-shadow:
+        0 8px 25px rgba(255,59,157,0.22);
+
+    transition:
+        transform 0.15s,
+        box-shadow 0.15s;
+
+}
+
+button:hover {
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 12px 30px rgba(255,59,157,0.32);
+
+}
+
+button:active {
+
+    transform: scale(0.98);
+
+}
+
+.reset {
+
+    background: var(--card-light);
+
+    color: #ccc;
+
+    box-shadow: none;
+
+}
+
+.reset:hover {
+
+    box-shadow: none;
+
+}
+
+
+/* RESULT */
+
+.result {
+
+    text-align: center;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,59,157,0.13),
+            rgba(255,59,157,0.035)
+        );
+
+    border: 1px solid rgba(255,59,157,0.17);
+
+    border-radius: 20px;
+
+    padding: 24px;
+
+    margin-top: 24px;
+
+    transition: transform 0.3s;
+
+}
+
+.result.animate {
+
+    animation: resultPop 0.45s ease;
+
+}
+
+@keyframes resultPop {
+
+    0% {
+        transform: scale(0.97);
+    }
+
+    60% {
+        transform: scale(1.025);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+
+}
+
+.result-title {
+
+    color: var(--muted);
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+}
+
+.time {
+
+    color: var(--pink-light);
+
+    font-size: 55px;
+
+    font-weight: 800;
+
+    line-height: 1.1;
+
+    margin: 5px 0;
+
+    text-shadow:
+        0 0 25px rgba(255,59,157,0.25);
+
+}
+
+.celebration {
+
+    font-size: 16px;
+
+}
+
+
+/* MAXIMUM WARNUNG */
+
+.warning {
+
+    display: none;
+
+    margin-top: 15px;
+
+    padding: 12px;
+
+    border-radius: 12px;
+
+    background: rgba(255,184,77,0.10);
+
+    border: 1px solid rgba(255,184,77,0.25);
+
+    color: var(--warning);
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+}
+
+.warning.show {
+
+    display: block;
+
+    animation: warningAppear 0.3s ease;
+
+}
+
+@keyframes warningAppear {
+
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* DETAILS */
+
+.details {
+
+    margin-top: 22px;
+
+}
+
+.row {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding: 12px 2px;
+
+    border-bottom: 1px solid var(--border);
+
+}
+
+.row:last-child {
+
+    border-bottom: none;
+
+}
+
+.row span:first-child {
+
+    color: var(--muted);
+
+}
+
+.value {
+
+    font-weight: 700;
+
+}
+
+.pink-value {
+
+    color: var(--pink-light);
+
+}
+
+
+/* FOOTER */
+
+.footer {
+
+    text-align: center;
+
+    color: #66666e;
+
+    font-size: 12px;
+
+    margin-top: 20px;
+
+}
+
+.footer span {
+
+    color: var(--pink);
+
+}
+
+
+/* MOBILE */
+
+@media (max-width: 500px) {
+
+    body {
+        padding: 12px;
+    }
+
+    .app {
+        padding: 22px;
+        border-radius: 24px;
+    }
+
+    h1 {
+        font-size: 31px;
+    }
+
+    .time {
+        font-size: 47px;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+<div class="app">
+
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <div class="logo">
+            🩷
+        </div>
+
+        <div>
+
+            <h1>Shiftly</h1>
+
+            <div class="subtitle">
+                Dein smarter Feierabend-Rechner
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- UHR -->
+
+    <div class="current-time">
+
+        <span>Aktuelle Uhrzeit</span>
+
+        <span id="clock">
+            00:00:00
+        </span>
+
+    </div>
+
+
+    <!-- ARBEITSBEGINN -->
+
+    <div class="input-group">
+
+        <label>
+            Arbeitsbeginn
+        </label>
+
+        <input
+            type="time"
+            id="start"
+            value="07:51"
+        >
+
+    </div>
+
+
+    <!-- PAUSE BEGINN -->
+
+    <div class="input-group">
+
+        <label>
+            Pause beginnt
+        </label>
+
+        <input
+            type="time"
+            id="pauseStart"
+            value="11:30"
+        >
+
+    </div>
+
+
+    <!-- PAUSE ENDE -->
+
+    <div class="input-group">
+
+        <label>
+            Pause endet
+        </label>
+
+        <input
+            type="time"
+            id="pauseEnd"
+            value="12:01"
+        >
+
+    </div>
+
+
+    <!-- PLUS / MINUS -->
+
+    <div class="input-group">
+
+        <label>
+            Zeit-Korrektur
+        </label>
+
+        <div class="adjustment">
+
+            <div class="adjust-box">
+
+                <label>
+                    ➕ Pluszeit
+                </label>
+
+                <input
+                    type="number"
+                    id="plusTime"
+                    min="0"
+                    value="0"
+                    placeholder="Minuten"
+                >
+
+            </div>
+
+
+            <div class="adjust-box">
+
+                <label>
+                    ➖ Minuszeit
+                </label>
+
+                <input
+                    type="number"
+                    id="minusTime"
+                    min="0"
+                    value="0"
+                    placeholder="Minuten"
+                >
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- BERECHNEN -->
+
+    <button onclick="calculate()">
+        Feierabend berechnen ✨
+    </button>
+
+
+    <button
+        class="reset"
+        onclick="resetApp()"
+    >
+        Zurücksetzen
+    </button>
+
+
+    <!-- RESULT -->
+
+    <div
+        class="result"
+        id="resultBox"
+    >
+
+        <div class="result-title">
+            DU KANNST GEHEN UM
+        </div>
+
+        <div
+            class="time"
+            id="endTime"
+        >
+            16:33
+        </div>
+
+        <div
+            class="celebration"
+            id="celebration"
+        >
+            🎉 Feierabend!
+        </div>
+
+    </div>
+
+
+    <!-- WARNUNG -->
+
+    <div
+        class="warning"
+        id="warning"
+    >
+        ⚠️ Du überschreitest das Tagesmaximum von 9 Stunden Arbeitszeit.
+    </div>
+
+
+    <!-- DETAILS -->
+
+    <div class="details">
+
+        <div class="row">
+
+            <span>
+                Sollzeit
+            </span>
+
+            <span
+                class="value"
+            >
+                8 h 12 min
+            </span>
+
+        </div>
+
+
+        <div class="row">
+
+            <span>
+                Vor der Pause
+            </span>
+
+            <span
+                class="value"
+                id="beforePause"
+            >
+                3 h 39 min
+            </span>
+
+        </div>
+
+
+        <div class="row">
+
+            <span>
+                Pause
+            </span>
+
+            <span
+                class="value"
+                id="breakTime"
+            >
+                31 min
+            </span>
+
+        </div>
+
+
+        <div class="row">
+
+            <span>
+                Noch zu arbeiten
+            </span>
+
+            <span
+                class="value"
+                id="remaining"
+            >
+                4 h 33 min
+            </span>
+
+        </div>
+
+
+        <div class="row">
+
+            <span>
+                Heutige Arbeitszeit
+            </span>
+
+            <span
+                class="value pink-value"
+                id="totalWork"
+            >
+                8 h 12 min
+            </span>
+
+        </div>
+
+
+        <div class="row">
+
+            <span>
+                Zeit-Korrektur
+            </span>
+
+            <span
+                class="value pink-value"
+                id="adjustmentDisplay"
+            >
+                0 min
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer">
+
+        Made with <span>♥</span> for Shiftly
+
+    </div>
+
+</div>
+
+
+<script>
+
+
+/* =========================
+   SHIFTLY EINSTELLUNGEN
+========================= */
+
+const SOLLZEIT = 8 * 60 + 12;
+
+/* MAXIMALE Arbeitszeit pro Tag */
+
+const MAX_ARBEITSZEIT = 9 * 60;
+
+
+/* =========================
+   Zeit → Minuten
+========================= */
+
+function toMinutes(time) {
+
+    const parts = time.split(":");
+
+    return (
+        parseInt(parts[0]) * 60 +
+        parseInt(parts[1])
+    );
+
+}
+
+
+/* =========================
+   Minuten → Uhrzeit
+========================= */
+
+function formatTime(minutes) {
+
+    minutes =
+        minutes % (24 * 60);
+
+    if (minutes < 0) {
+
+        minutes += 24 * 60;
+
+    }
+
+    const hours =
+        Math.floor(minutes / 60);
+
+    const mins =
+        minutes % 60;
+
+    return (
+        String(hours).padStart(2, "0")
+        + ":" +
+        String(mins).padStart(2, "0")
+    );
+
+}
+
+
+/* =========================
+   Dauer formatieren
+========================= */
+
+function formatDuration(minutes) {
+
+    const sign =
+        minutes < 0 ? "-" : "";
+
+    minutes =
+        Math.abs(minutes);
+
+    const hours =
+        Math.floor(minutes / 60);
+
+    const mins =
+        minutes % 60;
+
+    if (hours === 0) {
+
+        return sign + mins + " min";
+
+    }
+
+    return (
+        sign +
+        hours +
+        " h " +
+        mins +
+        " min"
+    );
+
+}
+
+
+/* =========================
+   BERECHNUNG
+========================= */
+
+function calculate() {
+
+
+    /* Zeiten */
+
+    const start =
+        toMinutes(
+            document.getElementById("start").value
+        );
+
+
+    const pauseStart =
+        toMinutes(
+            document.getElementById("pauseStart").value
+        );
+
+
+    const pauseEnd =
+        toMinutes(
+            document.getElementById("pauseEnd").value
+        );
+
+
+    /* Plus / Minus */
+
+    const plus =
+        parseInt(
+            document.getElementById("plusTime").value
+        ) || 0;
+
+
+    const minus =
+        parseInt(
+            document.getElementById("minusTime").value
+        ) || 0;
+
+
+    /* Arbeitszeit vor Pause */
+
+    let workedBeforePause =
+        pauseStart - start;
+
+
+    if (workedBeforePause < 0) {
+
+        workedBeforePause += 24 * 60;
+
+    }
+
+
+    /* Pause */
+
+    let breakLength =
+        pauseEnd - pauseStart;
+
+
+    if (breakLength < 0) {
+
+        breakLength += 24 * 60;
+
+    }
+
+
+    /*
+        Effektive Sollzeit
+
+        Pluszeit = früher gehen
+        Minuszeit = später gehen
+    */
+
+    const correction =
+        plus - minus;
+
+
+    let requiredWork =
+        SOLLZEIT - correction;
+
+
+    /*
+        Falls bereits mehr als die
+        Sollzeit gearbeitet wurde
+    */
+
+    let remaining =
+        requiredWork -
+        workedBeforePause;
+
+
+    if (remaining < 0) {
+
+        remaining = 0;
+
+    }
+
+
+    /* Feierabend */
+
+    const endTime =
+        pauseEnd + remaining;
+
+
+    /* Tatsächliche Arbeitszeit */
+
+    const totalWork =
+        workedBeforePause +
+        remaining;
+
+
+    /* =========================
+       ANZEIGEN
+    ========================= */
+
+
+    document.getElementById(
+        "endTime"
+    ).textContent =
+        formatTime(endTime);
+
+
+    document.getElementById(
+        "beforePause"
+    ).textContent =
+        formatDuration(
+            workedBeforePause
+        );
+
+
+    document.getElementById(
+        "breakTime"
+    ).textContent =
+        formatDuration(
+            breakLength
+        );
+
+
+    document.getElementById(
+        "remaining"
+    ).textContent =
+        formatDuration(
+            remaining
+        );
+
+
+    document.getElementById(
+        "totalWork"
+    ).textContent =
+        formatDuration(
+            totalWork
+        );
+
+
+    /* Korrektur */
+
+    let adjustmentText = "0 min";
+
+
+    if (correction > 0) {
+
+        adjustmentText =
+            "+" +
+            correction +
+            " min";
+
+    }
+
+    else if (correction < 0) {
+
+        adjustmentText =
+            correction +
+            " min";
+
+    }
+
+
+    document.getElementById(
+        "adjustmentDisplay"
+    ).textContent =
+        adjustmentText;
+
+
+    /* =========================
+       MAXIMUM 9 STUNDEN
+    ========================= */
+
+    const warning =
+        document.getElementById(
+            "warning"
+        );
+
+
+    if (totalWork > MAX_ARBEITSZEIT) {
+
+        warning.classList.add("show");
+
+    }
+
+    else {
+
+        warning.classList.remove("show");
+
+    }
+
+
+    /* =========================
+       FEIERABEND TEXT
+    ========================= */
+
+    const celebration =
+        document.getElementById(
+            "celebration"
+        );
+
+
+    if (totalWork >= MAX_ARBEITSZEIT) {
+
+        celebration.textContent =
+            "⚠️ Tagesmaximum erreicht!";
+
+    }
+
+    else if (totalWork >= SOLLZEIT) {
+
+        celebration.textContent =
+            "🎉 Feierabend!";
+
+    }
+
+    else {
+
+        celebration.textContent =
+            "⏳ Noch ein bisschen!";
+
+    }
+
+
+    /* =========================
+       ANIMATION
+    ========================= */
+
+    const result =
+        document.getElementById(
+            "resultBox"
+        );
+
+
+    result.classList.remove(
+        "animate"
+    );
+
+
+    void result.offsetWidth;
+
+
+    result.classList.add(
+        "animate"
+    );
+
+
+    /* Speichern */
+
+    saveData();
+
+}
+
+
+/* =========================
+   UHR
+========================= */
+
+function updateClock() {
+
+    const now =
+        new Date();
+
+
+    const hours =
+        String(
+            now.getHours()
+        ).padStart(2, "0");
+
+
+    const minutes =
+        String(
+            now.getMinutes()
+        ).padStart(2, "0");
+
+
+    const seconds =
+        String(
+            now.getSeconds()
+        ).padStart(2, "0");
+
+
+    document.getElementById(
+        "clock"
+    ).textContent =
+        `${hours}:${minutes}:${seconds}`;
+
+}
+
+
+setInterval(
+    updateClock,
+    1000
+);
+
+
+updateClock();
+
+
+/* =========================
+   SPEICHERN
+========================= */
+
+function saveData() {
+
+    localStorage.setItem(
+        "shiftly_start",
+        document.getElementById(
+            "start"
+        ).value
+    );
+
+
+    localStorage.setItem(
+        "shiftly_pauseStart",
+        document.getElementById(
+            "pauseStart"
+        ).value
+    );
+
+
+    localStorage.setItem(
+        "shiftly_pauseEnd",
+        document.getElementById(
+            "pauseEnd"
+        ).value
+    );
+
+
+    localStorage.setItem(
+        "shiftly_plus",
+        document.getElementById(
+            "plusTime"
+        ).value
+    );
+
+
+    localStorage.setItem(
+        "shiftly_minus",
+        document.getElementById(
+            "minusTime"
+        ).value
+    );
+
+}
+
+
+/* =========================
+   LADEN
+========================= */
+
+function loadData() {
+
+    const start =
+        localStorage.getItem(
+            "shiftly_start"
+        );
+
+
+    const pauseStart =
+        localStorage.getItem(
+            "shiftly_pauseStart"
+        );
+
+
+    const pauseEnd =
+        localStorage.getItem(
+            "shiftly_pauseEnd"
+        );
+
+
+    const plus =
+        localStorage.getItem(
+            "shiftly_plus"
+        );
+
+
+    const minus =
+        localStorage.getItem(
+            "shiftly_minus"
+        );
+
+
+    if (start)
+        document.getElementById(
+            "start"
+        ).value = start;
+
+
+    if (pauseStart)
+        document.getElementById(
+            "pauseStart"
+        ).value = pauseStart;
+
+
+    if (pauseEnd)
+        document.getElementById(
+            "pauseEnd"
+        ).value = pauseEnd;
+
+
+    if (plus)
+        document.getElementById(
+            "plusTime"
+        ).value = plus;
+
+
+    if (minus)
+        document.getElementById(
+            "minusTime"
+        ).value = minus;
+
+}
+
+
+/* =========================
+   RESET
+========================= */
+
+function resetApp() {
+
+    document.getElementById(
+        "start"
+    ).value = "07:51";
+
+
+    document.getElementById(
+        "pauseStart"
+    ).value = "11:30";
+
+
+    document.getElementById(
+        "pauseEnd"
+    ).value = "12:01";
+
+
+    document.getElementById(
+        "plusTime"
+    ).value = "0";
+
+
+    document.getElementById(
+        "minusTime"
+    ).value = "0";
+
+
+    localStorage.clear();
+
+
+    calculate();
+
+}
+
+
+/* =========================
+   START
+========================= */
+
+loadData();
+
+calculate();
+
+</script>
+
+</body>
+</html>
